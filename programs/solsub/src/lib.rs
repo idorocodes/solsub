@@ -15,6 +15,7 @@ pub mod solsub {
         subscription.token = token;
         subscription.start = Clock::get()?.unix_timestamp;
         subscription.status = SubStatus::Active;
+        
         let (authority, bump) = Pubkey::find_program_address(&[b"authority"], ctx.program_id);
         require_keys_eq!(authority, ctx.accounts.program_authority.key(), ErrorCode::InvalidProgramAuthority);
         subscription.authority_bump = bump;
